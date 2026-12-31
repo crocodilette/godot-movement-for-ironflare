@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://b1mqhcqxfqb8c"]
+
+[ext_resource type="Script" uid="uid://cu2quhfyenfg8" path="res://Scripts/prototype_player_fps_v4.gd" id="1_c5met"]
+[ext_resource type="Script" uid="uid://8ijddnvxeyfb" path="res://Scripts/reticle.gd" id="2_c5met"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_sagip"]
+radius = 0.15
+height = 0.3
+radial_segments = 6
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sagip"]
+radius = 0.3
+height = 1.5
+radial_segments = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_75ode"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pk11e"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xd2im"]
+radius = 0.35
+height = 1.8
+
+[node name="PrototypePlayer" type="CharacterBody3D" unique_id=2116383097]
+collision_layer = 2
+script = ExtResource("1_c5met")
+
+[node name="Head" type="Node3D" parent="." unique_id=659100391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="HeadCamera" type="Camera3D" parent="Head" unique_id=2103068222]
+cull_mask = 1048569
+
+[node name="WeaponContainer" type="Node3D" parent="Head/HeadCamera" unique_id=84976905]
+
+[node name="WorldModel" type="Node3D" parent="." unique_id=479043525]
+
+[node name="HeadMeshInstance3D" type="MeshInstance3D" parent="WorldModel" unique_id=1790241817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+layers = 2
+mesh = SubResource("SphereMesh_sagip")
+skeleton = NodePath("../../Head")
+
+[node name="BodyMeshInstance3D" type="MeshInstance3D" parent="WorldModel" unique_id=1612347430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_sagip")
+skeleton = NodePath("../..")
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1591435398]
+
+[node name="Reticle" type="CenterContainer" parent="UserInterface" unique_id=343890304]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_c5met")
+
+[node name="Speedometer" type="Label" parent="UserInterface" unique_id=1736328109]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 50.0
+offset_bottom = 25.0
+text = "Speed"
+
+[node name="JumpTime" type="Label" parent="UserInterface" unique_id=1818199230]
+offset_left = 2.0
+offset_top = 26.0
+offset_right = 85.0
+offset_bottom = 49.0
+text = "Jumptimer"
+
+[node name="JumpTimer" type="Timer" parent="." unique_id=1281215951]
+one_shot = true
+
+[node name="DamageCollision" type="Node3D" parent="." unique_id=1259335638]
+
+[node name="HeadCollisionShape3D" type="CollisionShape3D" parent="DamageCollision" unique_id=882186777]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 1.125, 0)
+visible = false
+shape = SubResource("SphereShape3D_75ode")
+
+[node name="BodyCollisionShape3D" type="CollisionShape3D" parent="DamageCollision" unique_id=1311279466]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+visible = false
+shape = SubResource("CapsuleShape3D_pk11e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1040788928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_xd2im")
+debug_color = Color(0, 0.5137255, 0.6039216, 1)
