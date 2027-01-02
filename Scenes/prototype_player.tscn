@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1mqhcqxfqb8c"]
 
-[ext_resource type="Script" uid="uid://cu2quhfyenfg8" path="res://Scripts/prototype_player_fps_v4.gd" id="1_c5met"]
+[ext_resource type="Script" uid="uid://dedodrutk8bdw" path="res://Scripts/prototype_player_fps_v8_6.gd" id="1_c5met"]
 [ext_resource type="Script" uid="uid://8ijddnvxeyfb" path="res://Scripts/reticle.gd" id="2_c5met"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_sagip"]
@@ -25,6 +25,7 @@ height = 1.8
 [node name="PrototypePlayer" type="CharacterBody3D" unique_id=2116383097]
 collision_layer = 2
 script = ExtResource("1_c5met")
+bhop_mode = false
 
 [node name="Head" type="Node3D" parent="." unique_id=659100391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)

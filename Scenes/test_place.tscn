@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://b1mqhcqxfqb8c" path="res://Scenes/prototype_player.tscn" id="2_ilnjd"]
 [ext_resource type="PackedScene" uid="uid://u3nuj6ddnwif" path="res://Scenes/prototype_cube.tscn" id="4_w1n7b"]
 [ext_resource type="PackedScene" uid="uid://bphx5tcqqpibs" path="res://Scenes/prototype_ramp.tscn" id="5_ar11f"]
-[ext_resource type="PackedScene" uid="uid://cddcf6yj6g224" path="res://Scenes/prototype_steep_ramp.tscn" id="6_yi3ut"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xb6r4"]
 panorama = ExtResource("1_32wsk")
@@ -16,7 +15,7 @@ sky_material = SubResource("PanoramaSkyMaterial_xb6r4")
 [sub_resource type="Environment" id="Environment_xd2im"]
 background_mode = 2
 sky = SubResource("Sky_32wsk")
-ambient_light_color = Color(0.8776334, 0.7908026, 0.67845064, 1)
+ambient_light_color = Color(0.26040474, 0.8962838, 0.9999997, 1)
 ambient_light_energy = 1.98
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vhd2"]
@@ -31,6 +30,10 @@ size = Vector3(11, 1, 11)
 data = PackedVector3Array(-5.5, 0.5, 5.5, 5.5, 0.5, 5.5, -5.5, -0.5, 5.5, 5.5, 0.5, 5.5, 5.5, -0.5, 5.5, -5.5, -0.5, 5.5, 5.5, 0.5, -5.5, -5.5, 0.5, -5.5, 5.5, -0.5, -5.5, -5.5, 0.5, -5.5, -5.5, -0.5, -5.5, 5.5, -0.5, -5.5, 5.5, 0.5, 5.5, 5.5, 0.5, -5.5, 5.5, -0.5, 5.5, 5.5, 0.5, -5.5, 5.5, -0.5, -5.5, 5.5, -0.5, 5.5, -5.5, 0.5, -5.5, -5.5, 0.5, 5.5, -5.5, -0.5, -5.5, -5.5, 0.5, 5.5, -5.5, -0.5, 5.5, -5.5, -0.5, -5.5, 5.5, 0.5, 5.5, -5.5, 0.5, 5.5, 5.5, 0.5, -5.5, -5.5, 0.5, 5.5, -5.5, 0.5, -5.5, 5.5, 0.5, -5.5, -5.5, -0.5, 5.5, 5.5, -0.5, 5.5, -5.5, -0.5, -5.5, 5.5, -0.5, 5.5, 5.5, -0.5, -5.5, -5.5, -0.5, -5.5)
 
 [node name="TestPlace" type="Node3D" unique_id=2096148086]
+
+[node name="PrototypeCube5" parent="." unique_id=1617120737 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.994, 11, -7.5)
+size = Vector3(12, 3, 8)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2018971734]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -50,36 +53,107 @@ mesh = SubResource("BoxMesh_cxt7r")
 shape = SubResource("ConcavePolygonShape3D_xd2im")
 
 [node name="PrototypePlayer" parent="." unique_id=2116383097 instance=ExtResource("2_ilnjd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(0.9659258, 0, 0.25881916, 0, 1, 0, -0.25881916, 0, 0.9659258, -14, 13, -5)
+wall_jump_lockout = 0.35
+fov_boost = 20.0
 
 [node name="PrototypeCube" parent="." unique_id=1538834303 instance=ExtResource("4_w1n7b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 4)
 
 [node name="PrototypeCube3" parent="." unique_id=69061877 instance=ExtResource("4_w1n7b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -10)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.994425, 1.5, -17.309723)
 
 [node name="PrototypeCube4" parent="." unique_id=194091249 instance=ExtResource("4_w1n7b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, -7)
-
-[node name="PrototypeCube4" parent="PrototypeCube4" unique_id=1617120737 instance=ExtResource("4_w1n7b")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.666668, 7.5, -10)
-size = Vector3(6, 3, 4)
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 11.505575, 3.5, -17.309723)
+size = Vector3(2, 2, 7)
 
 [node name="PrototypeCube6" parent="." unique_id=1682968581 instance=ExtResource("4_w1n7b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, -14)
-size = Vector3(2, 6, 6)
+transform = Transform3D(-2.9802322e-08, 1.4901161e-08, 1, 0, 1, -1.4298889e-08, -1, 0, -6.057005e-08, -20.994425, 6, -55.309723)
+size = Vector3(4, 1, 8)
 
 [node name="PrototypeRamp" parent="." unique_id=1924715174 instance=ExtResource("5_ar11f")]
-transform = Transform3D(-4.371139e-07, 0, 2, 0, 2, 0, -2, 0, -4.371139e-07, -7.666666, 0.5, -6.000001)
+transform = Transform3D(-2, 0, -5.245367e-07, 0, 2, 0, 5.245367e-07, 0, -2, -4.994, 6.5, -11.5)
 polygon = PackedVector2Array(-2, 0, 1, 0, 1, 3)
-depth = 2.0
-
-[node name="PrototypeSteepRamp" parent="." unique_id=119941313 instance=ExtResource("6_yi3ut")]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -3, 0.5, -18)
-polygon = PackedVector2Array(-2, 0, 1, 0, 1, 6)
 depth = 2.0
 
 [node name="PrototypeRamp2" parent="." unique_id=889573985 instance=ExtResource("5_ar11f")]
-transform = Transform3D(-4.371139e-07, 0, 2, 0, 2, 0, -2, 0, -4.371139e-07, -7.666668, 6.5, -12.000001)
+transform = Transform3D(-2, 0, -5.245367e-07, 0, 2, 0, 5.245367e-07, 0, -2, -4.994, 6.5, -7.5)
 polygon = PackedVector2Array(-2, 0, 1, 0, 1, 3)
 depth = 2.0
+
+[node name="PrototypeCube2" parent="." unique_id=456048141 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -12.994425, 13, -9.809723)
+size = Vector3(1, 1, 6)
+
+[node name="PrototypeCube7" parent="." unique_id=1484770866 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(0.96592593, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.96592593, -17.57092, 12, -23.622314)
+size = Vector3(2, 13, 17)
+
+[node name="PrototypeRamp3" parent="." unique_id=1998519145 instance=ExtResource("5_ar11f")]
+transform = Transform3D(-2, 0, -5.245367e-07, 0, 2, 0, 5.245367e-07, 0, -2, 1.006, 0.5, -11.5)
+polygon = PackedVector2Array(-2, 0, 1, 0, 1, 3)
+depth = 2.0
+
+[node name="PrototypeRamp4" parent="." unique_id=1308156235 instance=ExtResource("5_ar11f")]
+transform = Transform3D(-2, 0, -5.245367e-07, 0, 2, 0, 5.245367e-07, 0, -2, 1.006, 0.5, -7.5)
+polygon = PackedVector2Array(-2, 0, 1, 0, 1, 3)
+depth = 2.0
+
+[node name="PrototypeCube8" parent="." unique_id=1585209277 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, -2.570921, 9.5, -35.622314)
+size = Vector3(2, 8, 17)
+
+[node name="PrototypeCube9" parent="." unique_id=1106573498 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.994425, 6, -49.309723)
+size = Vector3(10, 1, 6)
+
+[node name="PrototypeCube10" parent="." unique_id=1649818103 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.304148, 8.5, -49.315296)
+size = Vector3(6, 5, 10)
+
+[node name="PrototypeCube11" parent="." unique_id=1903398115 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-5.9604645e-08, 0, 1, 0, 1, 0, -1, 0, -5.9604645e-08, -20.994425, 7, -53.809723)
+size = Vector3(1, 1, 6)
+
+[node name="PrototypeCube12" parent="." unique_id=654266084 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-0.965926, 7.71341e-09, 0.25881904, -8.579145e-16, 0.9999998, -4.4703484e-08, -0.25881907, 2.9802326e-08, -0.96592593, -28.735605, 6.25, -30.242735)
+size = Vector3(4, 1, 6)
+
+[node name="PrototypeCube13" parent="." unique_id=227115952 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, -20.070923, 7, -40.622314)
+size = Vector3(5, 13, 1)
+
+[node name="PrototypeCube15" parent="." unique_id=1122600082 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(0.9659258, 0, 0.2588191, 0, 1, 0, -0.2588191, 0, 0.9659258, -29.21737, 7, -39.234688)
+size = Vector3(1, 13, 6)
+
+[node name="PrototypeCube14" parent="." unique_id=392841982 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -29.545536, 7, -28.421494)
+size = Vector3(1, 1, 3)
+
+[node name="PrototypeCube16" parent="." unique_id=672995538 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-0.9659259, 7.713409e-09, 0.258819, 0, 0.9999998, -4.4703484e-08, -0.25881904, 2.9802322e-08, -0.9659258, -28.735605, 6.25, -15.242735)
+size = Vector3(4, 1, 6)
+
+[node name="PrototypeCube17" parent="." unique_id=1648156238 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, -28.570923, 7, -22.622314)
+size = Vector3(10, 13, 1)
+
+[node name="PrototypeCube18" parent="." unique_id=329113897 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -29.062572, 7, -13.292084)
+size = Vector3(1, 1, 4)
+
+[node name="PrototypeCube19" parent="." unique_id=326475816 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-5.9604645e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -5.9604645e-08, -29.062572, 7, -3.2920837)
+size = Vector3(1, 1, 4)
+
+[node name="PrototypeCube20" parent="." unique_id=1082788860 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 7.5, 9)
+
+[node name="PrototypeCube21" parent="." unique_id=1799489866 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-1.0000001, 1.5163991e-08, -2.9802322e-08, -8.579145e-16, 0.9999998, -4.4703484e-08, 0, 2.6790458e-08, -1.0000001, -32.735603, 6.25, 27.258265)
+size = Vector3(4, 1, 1)
+
+[node name="PrototypeCube22" parent="." unique_id=1886761550 instance=ExtResource("4_w1n7b")]
+transform = Transform3D(-1.0000001, 1.5163991e-08, -2.9802322e-08, -8.579145e-16, 0.9999998, -4.4703484e-08, 0, 2.6790458e-08, -1.0000001, -47.735603, 6.25, 27.757265)
+size = Vector3(4, 1, 6)
